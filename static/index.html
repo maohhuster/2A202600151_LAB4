@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelBuddy - Trợ lý Du lịch thông minh</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Thêm thư viện FontAwesome cho icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar nhỏ có chức năng thẩm mỹ hoặc chứa menu -->
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <i class="fa-solid fa-plane-departure"></i>
+            </div>
+            <div class="menu-items">
+                <div class="menu-item active" title="Chat mới"><i class="fa-regular fa-message"></i></div>
+                <div class="menu-item" title="Cài đặt"><i class="fa-solid fa-gear"></i></div>
+            </div>
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff" alt="User">
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-wrapper glass-panel">
+            <header class="chat-header">
+                <div class="agent-info">
+                    <div class="agent-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                        <span class="online-indicator"></span>
+                    </div>
+                    <div class="agent-details">
+                        <h2>TravelBuddy</h2>
+                        <p>Sẵn sàng lên kế hoạch vi vu cùng bạn</p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="chat-container" id="chat-container">
+                <!-- Lời chào đầu tiên -->
+                <div class="message-wrapper ai-message-wrapper">
+                    <div class="message ai-message fadeInUp">
+                        <div class="message-content">
+                            Xin chào! Tôi là <strong>TravelBuddy</strong>, trợ lý du lịch cá nhân của bạn. Tôi có thể giúp bạn tìm kiếm chuyến bay, gợi ý khách sạn hoặc lên kế hoạch ngân sách cho chuyến đi. Bạn dự định đi đâu vào kỳ nghỉ sắp tới? ✈️🏖️
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typing Indicator (ẩn mặc định) -->
+            <div class="typing-indicator-wrapper" id="typing-indicator" style="display: none;">
+                <div class="typing-indicator glass-panel-light">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-box glass-panel-light">
+                    <input type="text" id="user-input" placeholder="Nhập câu hỏi của bạn (VD: Tìm giá vé đi Tokyo tuần sau...)" autocomplete="off">
+                    <button id="send-btn" class="send-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script xử lý Markdown nhẹ nhàng -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

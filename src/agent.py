@@ -1,3 +1,4 @@
+import os
 from typing import Annotated, Literal
 from typing_extensions import TypedDict
 from langgraph.graph import StateGraph, START, END
@@ -11,7 +12,10 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-with open("system_prompt.txt", "r", encoding="utf-8") as f:
+# Dùng đường dẫn tuyệt đối để đọc system_prompt.txt,
+# tránh lỗi khi uvicorn chạy từ thư mục khác thư mục src.
+_PROMPT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "system_prompt.txt")
+with open(_PROMPT_PATH, "r", encoding="utf-8") as f:
     SYSTEM_PROMPT = f.read()
 
 
@@ -44,26 +48,11 @@ builder.add_node("agent", agent_node)
 tool_node = ToolNode(tools_list)
 builder.add_node("tools", tool_node)
 
-# Add Edge
-'''
-def tools_condition(state: AgentState) -> Literal["END" , "tools"]:
-    if state.get("Finish", False):
-        return "tools"
-    else:
-        return END
-'''
-
 builder.add_edge(START, "agent")
 builder.add_conditional_edges("agent", tools_condition)
 builder.add_edge("tools", "agent")
-#builder.add_edge(END, "Ending")
+
 graph = builder.compile()
-# visualization
-# from IPython.display import Image, display
-# try:
-#     display(Image(graph.get_graph().draw_mermaid_png()))
-# except Exception:
-#     pass
 
 if __name__ == "__main__":
     print("TravelBuddy - TRỢ LÝ DU LỊCH")
